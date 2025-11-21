@@ -65,3 +65,16 @@ def delete_post(id: int):
     my_posts.pop(i)
     return Response(status_code=status.HTTP_204_NO_CONTENT) #If we give any message as return, then an error might occur in terminal because 204 doesn't actually function by returning anything after success, therefore we gave it as Response of 204
 
+
+#UPDATE POST
+@app.put("/posts/{id}")
+def update_post(id: int, post: Post):
+    i = find_post_index(id)
+    if i == None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Post with given id: {id} not found")
+    
+    post_dict = post.model_dump()
+    post_dict["id"] = id
+    my_posts[i] = post_dict
+
+    return {"data" : post_dict}
